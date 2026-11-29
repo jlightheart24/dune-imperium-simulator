@@ -23,6 +23,7 @@ import textwrap
 import webbrowser
 from collections import defaultdict
 from multiprocessing import Pool
+import re
 
 from .data import LEADERS
 from .engine import Game, SPACES, fmt_ops
@@ -608,7 +609,7 @@ def cmd_leader_fit(a):
                     if me in r["winners"]:
                         wins += 1.0 / len(r["winners"])
                 cells[(nm, L)] = {"vps": vps, "wins": wins, "rank": ranks / len(results)}
-                per_file[f"games_{L.split()[-1].strip(chr(34)).lower()}_{nm}.csv"] = results
+                per_file[f"games_{re.sub(r'[^a-z]+', '_', L.lower()).strip('_')}_{nm}.csv"] = results  # full name: houses repeat
                 if sys.stderr.isatty():
                     sys.stderr.write(f"\r{li + 1}/{len(leaders)} leaders  {nm:<24}")
         if sys.stderr.isatty():

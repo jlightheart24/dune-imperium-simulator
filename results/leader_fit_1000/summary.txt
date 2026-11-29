@@ -1,0 +1,38 @@
+$ python3 -m dune_sim leader-fit bene_gesserit_faction rush_swordmaster rush_both rush_council deckbuilder card_draw alliances -n 1000 --save leader_fit_1000
+Leader fit: each strategy plays each leader vs 3 x balanced (random distinct leaders), 1000 games per pair, seeds 1..1000; 64000 games in total
+
+Win % as each leader (fair share 25%; each cell 1000 games, 95% interval about +/-3 points)
+
+                           Rabban Vladimir   Memnon    Ilban     Paul   Helena     Leto   Ariana      all
+---------------------------------------------------------------------------------------------------------
+balanced                     29.3     28.9     25.1     23.8     23.1     21.5     20.2     18.7     23.8
+bene_gesserit_faction        33.8     37.9     26.9     31.8     27.5     28.1     24.8     21.2     29.0
+rush_swordmaster             33.5     34.9     25.3     34.0     26.0     28.1     26.4     26.8     29.4
+rush_both                    32.9     32.2     30.7     35.0     27.6     31.7     27.8     25.6     30.4
+rush_council                 22.2     25.2     19.2     23.3     20.1     16.6     15.6     14.5     19.6
+deckbuilder                  23.9     31.2     20.9     24.3     21.8     18.4     19.6     19.6     22.5
+card_draw                    25.4     30.6     23.6     28.2     22.9     21.9     21.0     17.6     23.9
+alliances                    25.5     35.3     26.4     29.4     24.7     25.3     32.5     22.1     27.7
+
+Fit: average VP as the leader minus balanced's average VP as the same leader, same games
+(+ = this leader suits the strategy better than it suits the baseline; * = 95% interval excludes 0)
+
+                           Rabban Vladimir   Memnon    Ilban     Paul   Helena     Leto   Ariana      all
+---------------------------------------------------------------------------------------------------------
+balanced                   +0.00    +0.00    +0.00    +0.00    +0.00    +0.00    +0.00    +0.00     +0.00
+bene_gesserit_faction      +0.45*   +0.41*   +0.34*   +0.36*   +0.34*   +0.33*   +0.29*   +0.12     +0.33
+rush_swordmaster           +0.24*   +0.21*   -0.18    +0.34*   +0.03    +0.35*   +0.18*   +0.33*    +0.19
+rush_both                  +0.38*   +0.21*   +0.39*   +0.68*   +0.26*   +0.63*   +0.39*   +0.51*    +0.43
+rush_council               -0.38*   -0.16    -0.32*   -0.06    -0.16    -0.28*   -0.38*   -0.16     -0.24
+deckbuilder                -0.10    +0.40*   +0.01    +0.15    +0.20*   +0.03    +0.21*   +0.15     +0.13
+card_draw                  +0.05    +0.23*   +0.20*   +0.22*   +0.03    +0.13    +0.12    +0.10     +0.14
+alliances                  -0.14    +0.41*   +0.24*   +0.24*   +0.10    +0.27*   +0.83*   +0.09     +0.26
+
+Best and worst leader for each strategy, by fit (VP vs baseline with that leader):
+  bene_gesserit_faction    best Rabban   +0.45 VP *   worst Ariana   +0.12 VP
+  rush_swordmaster         best Helena   +0.35 VP *   worst Memnon   -0.18 VP
+  rush_both                best Ilban    +0.68 VP *   worst Vladimir +0.21 VP *
+  rush_council             best Ilban    -0.06 VP   worst Rabban   -0.38 VP *
+  deckbuilder              best Vladimir +0.40 VP *   worst Rabban   -0.10 VP
+  card_draw                best Vladimir +0.23 VP *   worst Paul     +0.03 VP
+  alliances                best Leto     +0.83 VP *   worst Rabban   -0.14 VP

@@ -49,6 +49,10 @@ Main results, without leaders and at 1,000 games per row unless stated:
 - Blocking did **not** help: blocking every opponent point made `balanced` worse (21.5%).
 - Correcting two leader abilities cut the gap between the best and worst leader from 16
   points to 8. Baron Harkonnen still leads (29.5%).
+- **Strategy by leader** (64,000 games): the best strategies mostly do not depend on the
+  leader. `rush_both` beat the baseline by a clear margin with all eight leaders. The one
+  leader with a strategy of its own is Duke Leto, with `alliances` (32.5%, 4.7 points
+  ahead of the next strategy). `rush_council` is the worst strategy with every leader.
 - All ten retained cases behaved as defined under both configurations. No built-in agent
   needed a fallback turn.
 
@@ -67,7 +71,7 @@ python3 -m unittest          # 36 tests, about 30 seconds
 ```
 
 **Exact evaluation command.** One script runs every result in this report, in order
-(about 9 hours on 10 cores). Each line of it can also be run on its own.
+(about 11 hours on 10 cores). Each line of it can also be run on its own.
 
 ```
 ./results/evaluation/run_all.sh
@@ -402,7 +406,58 @@ With leaders, the best four strategies give the same picture as without: the top
 are within 3 points of each other (25.6% to 28.3%) and `deckbuilder` is behind (19.8%).
 The leader a player draws matters more than the choice among the top three strategies.
 
-### 5.8 Cost and reliability
+### 5.8 Strategy by leader
+
+A controlled test of whether some strategies suit some leaders. Each of the seven
+strategies, and `balanced` itself, played as each of the eight leaders against three
+`balanced` with random distinct leaders: 1,000 games per pairing, 64,000 in all. Every
+strategy tested with a given leader used the same seeds, seats and opponent leaders, so
+each cell can be compared with `balanced` playing that leader in the same games. Full
+tables are in `results/leader_fit_1000/summary.txt`.
+
+Win % for the best strategy with each leader. Each cell is 1,000 games, about ±3 points.
+
+| Leader | Best strategy | Next best | `balanced` |
+|---|---|---|---|
+| Duke Leto Atreides | **`alliances` 32.5** | `rush_both` 27.8 | 20.2 |
+| Count Memnon Thorvald | **`rush_both` 30.7** | `bene_gesserit_faction` 26.9 | 25.1 |
+| Helena Richese | **`rush_both` 31.7** | `bene_gesserit_faction`, `rush_swordmaster` 28.1 | 21.5 |
+| Baron Vladimir Harkonnen | `bene_gesserit_faction` 37.9 | `alliances` 35.3 | 28.9 |
+| Count Ilban Richese | `rush_both` 35.0 | `rush_swordmaster` 34.0 | 23.8 |
+| Glossu "The Beast" Rabban | `bene_gesserit_faction` 33.8 | `rush_swordmaster` 33.5 | 29.3 |
+| Paul Atreides | `rush_both` 27.6 | `bene_gesserit_faction` 27.5 | 23.1 |
+| Countess Ariana Thorvald | `rush_swordmaster` 26.8 | `rush_both` 25.6 | 18.7 |
+
+Results across all eight leaders (8,000 games per row):
+
+| Strategy | Win % | VP vs `balanced` with the same leader | Leaders where it beats `balanced` (95%) |
+|---|---|---|---|
+| `rush_both` | 30.4 | +0.43 | 8 of 8 |
+| `rush_swordmaster` | 29.4 | +0.19 | 6 of 8 (behind with Memnon, not significant) |
+| `bene_gesserit_faction` | 29.0 | +0.33 | 7 of 8 (not with Ariana) |
+| `alliances` | 27.7 | +0.26 | 5 of 8 |
+| `card_draw` | 23.9 | +0.14 | 3 of 8 |
+| `balanced` | 23.8 | 0 | - |
+| `deckbuilder` | 22.5 | +0.13 | 3 of 8 |
+| `rush_council` | 19.6 | -0.24 | 0 of 8 (behind with 4) |
+
+What this shows:
+
+- **The leader rarely changes the best strategy.** The three leading strategies from
+  section 5.2 give the best result with seven of the eight leaders. With five leaders the
+  best and next-best strategies are within 3 points, inside the uncertainty of one cell.
+- **Duke Leto is the exception.** With `alliances` he scores 0.83 VP a game more than
+  `balanced` does as Leto, the largest gain in the test. His corrected signet gives
+  influence only in a faction where another player is ahead of him, which suits a strategy
+  that competes for alliances.
+- **`rush_both` is the most consistent.** It is the only strategy ahead of `balanced` with
+  every leader, and it has the highest overall win rate, though not clearly above
+  `rush_swordmaster` or `bene_gesserit_faction`.
+- **`rush_council` is worst with every leader**, as it was without leaders.
+- **Baron Harkonnen raises almost every strategy**: six of the eight have their best win
+  rate with him, which matches section 5.7.
+
+### 5.9 Cost and reliability
 
 `balanced` against itself, 200 games, 800 player-games per column.
 
@@ -510,7 +565,7 @@ exit code 2, no game run
 
 | Recommendation | Evidence for it now |
 |---|---|
-| **Use within a defined scope** | As a tool for comparing strategies inside this simulator. All evaluation games completed and no built-in agent fell back. Runs are repeatable from a command. At 1,000 games it separates better, level and worse strategies, and the top three held up under both configurations and with leaders. |
+| **Use within a defined scope** | As a tool for comparing strategies inside this simulator. All evaluation games completed and no built-in agent fell back. Runs are repeatable from a command. At 1,000 games it separates better, level and worse strategies, and the top three held up under both configurations, with leaders, and with each leader in turn (5.8). |
 | **Revise before use** | For conclusions about leaders, or about fine rankings. Leader abilities were checked only by reading, and one leader still leads. The top three strategies cannot be ranked. Rollouts were tested at one setting and only against opponents without them. |
 | **Do not use** | For predicting the real board game or advising human players. Card effects are approximations and nothing has been validated against real play. |
 
@@ -525,7 +580,7 @@ Work before December 3, in priority order. Each item comes from a result above.
 |---|---|---|
 | 1 | Test rollouts further: the top four with rollouts against each other, with leaders, and at more rollouts or a wider margin | Rollouts gave the largest gain in this checkpoint (5.4) but were tested at one setting and only against opponents without them |
 | 2 | Settle the two open details of Masterstroke and find out why Baron still leads | Baron wins 29.5% with identical play after the correction (5.7) |
-| 3 | Run the controlled strategy-by-leader test for the three focus strategies | The leader a player draws matters more than the choice among the top three (5.7) |
+| 3 | ~~Run the controlled strategy-by-leader test~~ Done (5.8): the best strategy rarely depends on the leader; Leto with `alliances` is the exception | The leader a player draws matters more than the choice among the top three (5.7) |
 | 4 | Count how often the winning point could be blocked, and how often it was | Blocking only the winning point made no measurable difference (5.6) |
 | 5 | Final report and presentation | Required |
 
@@ -545,10 +600,11 @@ Everything a table above summarises is saved in full here.
 | `results/benchmark_water_cap/` | The 200-game screen quoted in section 5.2 |
 | `results/evaluation/top4_baseline/`, `top4_revised/` | Section 5.3 |
 | `results/benchmark_rollout_1000/`, `results/evaluation/cost_rollout/`, `results/evaluation/trace_rollout/` | Section 5.4 |
-| `results/evaluation/h2h_revised_vs_baseline/`, `mirror_baseline/`, `mirror_revised/` | Sections 5.5 and 5.8 |
+| `results/evaluation/h2h_revised_vs_baseline/`, `mirror_baseline/`, `mirror_revised/` | Sections 5.5 and 5.9 |
 | `strategies/balanced_no_caps.json`, `results/evaluation/h2h_caps_vs_no_caps/`, `mirror_no_caps/` | Section 5.5, the caps as a set |
 | `results/benchmark_blocking_1000/`, `results/benchmark_blocking_win_1000/` | Section 5.6 |
 | `results/leaders_balanced_mirror_corrected/`, `results/top4_leaders_corrected/` | Section 5.7: all eight leaders |
 | `results/leaders_balanced_mirror_helena/`, `results/top4_leaders/` | Section 5.7, before the corrections |
+| `results/leader_fit_1000/` | Section 5.8: summary and per-cell results for all 64 pairings; per-game CSVs for five leaders (a file-naming bug, since fixed, overwrote those for Paul, Ilban and Memnon, which share a house name; re-running the command restores them) |
 | `results/vertical_slice/` | The vertical slice's results, which the baseline reproduces |
 | `tests/test_repeatable.py` | 36 automated tests |

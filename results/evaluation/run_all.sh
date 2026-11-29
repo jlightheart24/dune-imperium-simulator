@@ -18,6 +18,7 @@ python3 -m dune_sim benchmark blocker_win bene_gesserit_faction_win rush_swordma
 # leaders (a new environment feature in this checkpoint)
 python3 -m dune_sim batch -n 2000 -p balanced balanced balanced balanced --save leaders_balanced_mirror_corrected
 python3 -m dune_sim batch -n 2000 --detail -p bene_gesserit_faction rush_swordmaster rush_both deckbuilder --save top4_leaders_corrected
+python3 -m dune_sim leader-fit bene_gesserit_faction rush_swordmaster rush_both rush_council deckbuilder card_draw alliances -n 1000 --save leader_fit_1000
 # resource caps as a set (section 5.5)
 N=weights:strategies/balanced_no_caps.json
 python3 -m dune_sim batch -n 1000 --no-leaders -p balanced $N $N $N --save results/evaluation/h2h_caps_vs_no_caps
