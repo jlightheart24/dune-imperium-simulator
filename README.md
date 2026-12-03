@@ -3,6 +3,34 @@
 A pure-Python (3.9+, no dependencies) rules engine for testing AI strategies
 against each other, plus a step-by-step HTML replay viewer.
 
+## Setup, run, test and evaluate
+
+Python 3.9 or later. No packages, credentials or network access.
+
+```bash
+git clone https://github.com/jlightheart24/dune-imperium-simulator.git
+cd dune-imperium-simulator
+
+# test: 36 repeatability and sanity tests, about 30 seconds
+python3 -m unittest
+
+# run: one game, written as a replay you can step through
+python3 -m dune_sim watch -p balanced random random random --seed 7 --open
+
+# evaluate: the ten retained final cases (supported, unsuccessful, boundary,
+# faulty agent, bad input), with a trace, result and replay per case
+python3 -m dune_sim cases --file cases/evaluation.json --save results/evaluation/cases_revised
+
+# evaluate: every strategy against three copies of the baseline, 1,000 games each
+python3 -m dune_sim benchmark -n 1000 --no-leaders --save results/evaluation/benchmark_revised
+
+# every run in the final report, in order (about 11 hours on 10 cores)
+./results/evaluation/run_all.sh
+```
+
+The final report is `docs/final-agent-project.md`; the full evaluation behind it is
+`docs/project-evaluation.md`. Raw results are in `results/`.
+
 ## Quick start
 
 ```bash
@@ -57,7 +85,7 @@ The vertical-slice write-up is in `docs/vertical-slice.md`.
 ## Evaluation (baseline and revised)
 
 ```bash
-# every run in docs/project-evaluation.md, about 5 hours on 10 cores
+# every run in docs/project-evaluation.md, about 11 hours on 10 cores
 ./results/evaluation/run_all.sh
 
 # the ten retained cases under the HW-11 baseline setting, then the current one
@@ -161,6 +189,11 @@ a weighted value function: VP, resources, influence (with extra pull toward the
 High Council seat, extra agents, and the expected conflict reward given current
 troop strengths. Profiles (`military`, `spice`, `factions`, `fremen_faction`,
 `deckbuilder`, `balanced`) are just different weights.
+
+When the best two or three turns score within 0.5 of each other, a strategy with
+`rollouts` set (the `_rollout` profiles) plays each of them to the end of the round on 8
+copies of the game, with opponents' hands and intrigue cards re-dealt at random, and takes
+the best average. Rollouts are off by default.
 
 ## Accuracy and simplifications
 

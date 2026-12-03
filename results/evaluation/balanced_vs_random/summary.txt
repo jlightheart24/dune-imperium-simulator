@@ -1,0 +1,11 @@
+$ python3 -m dune_sim batch -n 200 --no-leaders -p balanced random random random --save results/evaluation/balanced_vs_random
+
+200 games, 4 players, avg 8.8 rounds
+
+strategy                       win %        95% CI   avg VP  avg rank  alliances   deck  end $  3rd agent  council  mentats
+---------------------------------------------------------------------------------------------------------------------------
+balanced                       99.5%     97.2-99.9    11.21      1.00       1.49   19.7    5.3        68%      98%      0.8
+random                          0.2%       0.0-0.9     2.66      3.00       0.14   19.1   10.5        24%      37%      0.9
+
+(fair share = 25.0% per seat; 95% CI = Wilson interval on win %; end $ = solari left at game end; mentats = Mentat uses per game)
+games ended by: 10 VP reached 98%, conflict deck exhausted 2%

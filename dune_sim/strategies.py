@@ -145,6 +145,9 @@ BASE_WEIGHTS: Dict = {
     "rollouts": 0,         # rollouts per close turn
     "rollout_top": 3,      # at most this many of the best one-step turns are rolled out
     "rollout_margin": 0.5, # a turn is close if within this of the best (the near-tie margin)
+    # Search depth for the turn decision (experimental). 1 = score each turn on its own
+    # (the default). 2 = score each turn after the next opponent's best reply.
+    "ply": 1,
 }
 
 PROFILES: Dict[str, Dict] = {
@@ -247,6 +250,7 @@ for _n in ("bene_gesserit_faction", "rush_swordmaster", "rush_both"):
 # rollouts (see HeuristicStrategy.rollout_choice). Against three of the base strategy,
 # the result isolates the effect of rollouts.
 PROFILES["balanced_rollout"] = dict(PROFILES["balanced"], rollouts=8)
+PROFILES["balanced_2ply"] = dict(PROFILES["balanced"], ply=2)   # experimental: depth 2
 for _n in ("bene_gesserit_faction", "rush_swordmaster", "rush_both"):
     PROFILES[_n + "_rollout"] = dict(PROFILES[_n], rollouts=8)
 ROLLOUT = ["balanced_rollout"] + [n + "_rollout" for n in
@@ -628,6 +632,11 @@ class HeuristicStrategy(Strategy):
                     return min(picks, key=lambda a: self.card_power(game, p, p.hand[a[1]]))
         best, best_v = actions[-1], -1e18
         scores = {}
+        if self.w["ply"] >= 2 and not game.in_rollout and len(actions) > 1:
+            scores = self.two_ply_scores(game, p, actions)
+            best = max(actions, key=lambda a: scores[a])
+            game.last_scores = scores
+            return best
         for a in actions:
             g = game.clone()
             g.do_action(p.idx, a)
@@ -645,6 +654,35 @@ class HeuristicStrategy(Strategy):
             if len(close) >= 2:
                 best = self.rollout_choice(game, p, close)
         return best
+
+    def two_ply_scores(self, game, p, actions: list) -> dict:
+        """Two-ply lookahead (experimental): play each turn, let the next player still to
+        act reply with the turn its own strategy scores highest one step ahead, then score
+        p's position after that reply. The copy is taken from p's point of view, so the
+        opponent's hand and intrigue cards are one random guess, shared by every turn
+        tried. If no one else is still to act this round, the turn is scored on its own."""
+        base = game.clone(hide_for=p.idx, seed=game.rng.getrandbits(32))
+        base.in_rollout = True          # no rollouts or deeper search inside the search
+        out = {}
+        for a in actions:
+            g = base.clone()
+            g.do_action(p.idx, a)
+            q = next((i % g.n for i in range(p.idx + 1, p.idx + g.n)
+                      if not g.players[i % g.n].revealed), None)
+            if q is None:
+                out[a] = self.evaluate(g, g.players[p.idx])
+                continue
+            qp, qs = g.players[q], g.strat(g.players[q])
+            judge = qs.evaluate if hasattr(qs, "evaluate") else self.evaluate
+            after, after_v = None, -1e18
+            for b in g.legal_actions(qp):
+                g2 = g.clone()
+                g2.do_action(q, b)
+                v = judge(g2, g2.players[q])
+                if v > after_v:
+                    after, after_v = g2, v
+            out[a] = self.evaluate(after, after.players[p.idx])
+        return out
 
     def rollout_choice(self, game, p, candidates: list) -> tuple:
         """Play each candidate turn forward to the end of the round `rollouts` times and

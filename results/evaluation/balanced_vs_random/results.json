@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "command": "python3 -m dune_sim batch -n 200 --no-leaders -p balanced random random random --save results/evaluation/balanced_vs_random",
+  "code_differs_from_commit": false,
+  "date": "2026-11-23T17:09:57",
+  "python": "3.9.6",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "git_commit": "166b9a1f9e350e32308b6f6724af0d832e81fd54",
+  "seed": 1,
+  "games": 200,
+  "leaders": "none",
+  "water": "capped",
+  "players": [
+   "balanced",
+   "random",
+   "random",
+   "random"
+  ],
+  "fixed_seats": false,
+  "avg_rounds": 8.81
+ },
+ "strategies": [
+  {
+   "strategy": "balanced",
+   "seats": 200,
+   "wins": 199.0,
+   "win_pct": 99.5,
+   "ci_low": 97.22256001302287,
+   "ci_high": 99.9116854010634,
+   "avg_vp": 11.205,
+   "vp_sd": 1.1530928477698088,
+   "vp_se": 0.08153597719957391,
+   "avg_rank": 1.005,
+   "alliances": 1.485,
+   "deck": 19.71,
+   "end_solari": 5.27,
+   "swordmaster_pct": 68.0,
+   "council_pct": 97.5,
+   "mentats": 0.8
+  },
+  {
+   "strategy": "random",
+   "seats": 600,
+   "wins": 1.0,
+   "win_pct": 0.16666666666666666,
+   "ci_low": 0.029426063054771846,
+   "ci_high": 0.9379799586568824,
+   "avg_vp": 2.658333333333333,
+   "vp_sd": 1.6235733860187966,
+   "vp_se": 0.06628210592847993,
+   "avg_rank": 2.9983333333333335,
+   "alliances": 0.13833333333333334,
+   "deck": 19.08,
+   "end_solari": 10.491666666666667,
+   "swordmaster_pct": 23.5,
+   "council_pct": 37.166666666666664,
+   "mentats": 0.8766666666666667
+  }
+ ],
+ "win_pct_by_seat": {
+  "P1": 24.5,
+  "P2": 25.0,
+  "P3": 24.0,
+  "P4": 26.5
+ },
+ "leaders": []
+}

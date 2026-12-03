@@ -317,7 +317,7 @@ def cmd_benchmark(a):
     base = a.baseline
     targets = a.strategies or [s.split(":", 1)[-1] for s in available_strategies()
                                if s.split(":", 1)[-1] != base
-                               and s.split(":", 1)[-1] not in BLOCKING + ROLLOUT]
+                               and s.split(":", 1)[-1] not in BLOCKING + ROLLOUT + ["balanced_2ply"]]
     if targets == ["focus"]:
         targets = list(FOCUS)
     if targets == ["blocking"]:

@@ -67,7 +67,7 @@ lists where.
 ```
 git clone https://github.com/jlightheart24/dune-imperium-simulator.git
 cd dune-imperium-simulator
-python3 -m unittest          # 36 tests, about 30 seconds
+python3 -m unittest          # 39 tests, about 35 seconds
 ```
 
 **Exact evaluation command.** One script runs every result in this report, in order
@@ -607,4 +607,4 @@ Everything a table above summarises is saved in full here.
 | `results/leaders_balanced_mirror_helena/`, `results/top4_leaders/` | Section 5.7, before the corrections |
 | `results/leader_fit_1000/` | Section 5.8: summary and per-cell results for all 64 pairings; per-game CSVs for five leaders (a file-naming bug, since fixed, overwrote those for Paul, Ilban and Memnon, which share a house name; re-running the command restores them) |
 | `results/vertical_slice/` | The vertical slice's results, which the baseline reproduces |
-| `tests/test_repeatable.py` | 36 automated tests |
+| `tests/test_repeatable.py` | 39 automated tests |

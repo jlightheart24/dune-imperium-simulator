@@ -7,7 +7,7 @@
   "git_commit": "36d73aa8483e271dcb0a9f6301378c9c0ab536e4",
   "seed": null,
   "games": 7,
-  "cases_file": "/Users/jonnylightheart/jlightheart-repo/duneImperiumSimulator/cases/vertical_slice.json"
+  "cases_file": "cases/vertical_slice.json"
  },
  "cases": [
   {

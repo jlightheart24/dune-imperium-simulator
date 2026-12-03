@@ -3,6 +3,8 @@
     python3 docs/build_pdf.py                   # project-definition.md
     python3 docs/build_pdf.py vertical-slice    # vertical-slice.md
     python3 docs/build_pdf.py project-evaluation
+    python3 docs/build_pdf.py agent-project-presentation   # the slide deck (an HTML source)
+    python3 docs/build_pdf.py final-agent-project
 
 The PDF cites the current git HEAD as the submitted commit.
 
@@ -34,8 +36,10 @@ h3 { font-size: 11.5pt; margin: 14pt 0 4pt; break-after: avoid; }
 p { margin: 0 0 8pt; }
 ul, ol { margin: 0 0 8pt; padding-left: 20pt; }
 li { margin-bottom: 3pt; }
-table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9.5pt;
-        break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9.5pt; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+p:has(+ table), p:has(+ ul), p:has(+ ol) { break-after: avoid; }
 th, td { border: 1px solid #c8c8c8; padding: 4pt 6pt; text-align: left; vertical-align: top; }
 th { background: #f0f0f0; }
 thead tr.empty { display: none; }
@@ -122,15 +126,20 @@ def convert(md):
 
 def main():
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
-    md = open(SRC).read().replace("COMMIT_HASH_IN_PDF", "`%s`" % commit)
-    page = ("<!doctype html><html lang='en'><head><meta charset='utf-8'><title>%s</title>" % DOC.replace("-", " ").title() +
-            "<style>%s</style></head><body>%s</body></html>" % (CSS, convert(md)))
+    html_src = os.path.join(HERE, DOC + ".html")
+    if os.path.exists(html_src):   # a finished page (the slide deck): print it as it is
+        page = open(html_src).read().replace("COMMIT_HASH_IN_PDF", commit[:7])
+    else:
+        md = open(SRC).read().replace("COMMIT_HASH_IN_PDF", "`%s`" % commit)
+        page = ("<!doctype html><html lang='en'><head><meta charset='utf-8'><title>%s</title>" % DOC.replace("-", " ").title() +
+                "<style>%s</style></head><body>%s</body></html>" % (CSS, convert(md)))
     tmp = os.path.join(HERE, "_project-definition.html")  # next to img/ so the image resolves
     with open(tmp, "w") as fh:
         fh.write(page)
     out = os.path.join(HERE, OUT_NAME)
     try:
         subprocess.check_call([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                               "--export-tagged-pdf", "--generate-pdf-document-outline",
                                "--print-to-pdf=" + out, "file://" + tmp],
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     finally:

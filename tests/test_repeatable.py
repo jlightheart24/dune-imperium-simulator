@@ -371,6 +371,28 @@ class Rollouts(unittest.TestCase):
             self.assertEqual(make_strategy(name).w["rollouts"], 0)
 
 
+class TwoPly(unittest.TestCase):
+    def test_two_ply_agent_plays_repeatable_games_without_fallbacks(self):
+        specs = ["balanced_2ply", "balanced", "balanced", "balanced"]
+        a, b = run_one((specs, 3, True)), run_one((specs, 3, True))
+        self.assertEqual(strip(a), strip(b))
+        self.assertEqual(sum(p["fallbacks"] for p in a["players"]), 0)
+
+    def test_two_ply_scores_every_turn_and_leaves_the_game_unchanged(self):
+        g = Rollouts().mid_round_game()
+        p = g.players[3]
+        acts = g.legal_actions(p)
+        before = (g.rng.getstate(), [x.name for x in p.hand], g.total_vp(p))
+        scores = make_strategy("balanced_2ply").two_ply_scores(g, p, acts)
+        self.assertEqual(set(scores), set(acts))
+        self.assertEqual([x.name for x in p.hand], before[1])
+        self.assertEqual(g.total_vp(p), before[2])
+
+    def test_one_ply_is_the_default(self):
+        for name in ("balanced", "bene_gesserit_faction", "rush_swordmaster", "rush_both"):
+            self.assertEqual(make_strategy(name).w["ply"], 1)
+
+
 class Trace(unittest.TestCase):
     def test_decisions_are_recorded_with_scores(self):
         summary, replay = run_trace(["balanced", "random", "random", "random"], 7, 0, None)

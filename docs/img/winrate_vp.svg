@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">
+<title id="t">Win rate and average victory points by strategy</title>
+<desc id="d">One-step heuristic strategies, each against three balanced agents, 1,000 games each. Fair share is 25% and four balanced agents average 7.75 VP. bene_gesserit_faction: 30.0% win (95% interval 27.2 to 32.9), 7.98 VP; rush_swordmaster: 29.5% win (95% interval 26.8 to 32.4), 7.69 VP; rush_both: 28.5% win (95% interval 25.8 to 31.4), 7.9 VP; deckbuilder: 25.8% win (95% interval 23.2 to 28.6), 7.88 VP; card_draw: 25.7% win (95% interval 23.1 to 28.5), 7.66 VP; rush_council: 17.3% win (95% interval 15.1 to 19.8), 7.23 VP; fremen_faction: 11.2% win (95% interval 9.4 to 13.3), 6.4 VP.</desc>
+<rect width="1200" height="420" fill="#fcfcfb"/>
+<text x="30" y="34" font-size="15" fill="#52514e">One-step heuristic · 1 strategy vs 3 <tspan font-family="Menlo, monospace">balanced</tspan> · 1,000 games each · whiskers = 95% interval</text>
+<text x="335" y="68" font-size="16" font-weight="700" fill="#0b0b0b">Win rate (%)</text>
+<text x="830" y="68" font-size="16" font-weight="700" fill="#0b0b0b">Average victory points</text>
+<line x1="335.0" y1="84" x2="335.0" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<text x="335.0" y="384" font-size="13" fill="#52514e" text-anchor="middle">0</text>
+<line x1="380.6" y1="84" x2="380.6" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<line x1="426.1" y1="84" x2="426.1" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<text x="426.1" y="384" font-size="13" fill="#52514e" text-anchor="middle">10</text>
+<line x1="471.7" y1="84" x2="471.7" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<line x1="517.2" y1="84" x2="517.2" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<text x="517.2" y="384" font-size="13" fill="#52514e" text-anchor="middle">20</text>
+<line x1="562.8" y1="84" x2="562.8" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<line x1="608.3" y1="84" x2="608.3" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<text x="608.3" y="384" font-size="13" fill="#52514e" text-anchor="middle">30</text>
+<line x1="653.9" y1="84" x2="653.9" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<line x1="699.4" y1="84" x2="699.4" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<text x="699.4" y="384" font-size="13" fill="#52514e" text-anchor="middle">40</text>
+<line x1="745.0" y1="84" x2="745.0" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<line x1="830.0" y1="84" x2="830.0" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<text x="830.0" y="384" font-size="13" fill="#52514e" text-anchor="middle">6</text>
+<line x1="883.3" y1="84" x2="883.3" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<line x1="936.7" y1="84" x2="936.7" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<text x="936.7" y="384" font-size="13" fill="#52514e" text-anchor="middle">7</text>
+<line x1="990.0" y1="84" x2="990.0" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<line x1="1043.3" y1="84" x2="1043.3" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<text x="1043.3" y="384" font-size="13" fill="#52514e" text-anchor="middle">8</text>
+<line x1="1096.7" y1="84" x2="1096.7" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<line x1="1150.0" y1="84" x2="1150.0" y2="364" stroke="#e4e3df" stroke-width="1"/>
+<text x="1150.0" y="384" font-size="13" fill="#52514e" text-anchor="middle">9</text>
+<line x1="562.8" y1="78" x2="562.8" y2="364" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="562.8" y="404" font-size="13" fill="#52514e" text-anchor="middle">fair share 25%</text>
+<line x1="1016.7" y1="78" x2="1016.7" y2="364" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1016.7" y="404" font-size="13" fill="#52514e" text-anchor="middle">4 × balanced: 7.75</text>
+<text x="315" y="109.0" font-size="14" font-family="Menlo, monospace" fill="#0b0b0b" text-anchor="end">bene_gesserit_faction</text>
+<line x1="582.8" y1="104.0" x2="634.8" y2="104.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="608.3" cy="104.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="644.8" y="109.0" font-size="14" font-weight="600" fill="#0b0b0b">30.0%</text>
+<line x1="1026.6" y1="104.0" x2="1055.8" y2="104.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="1041.2" cy="104.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="1065.8" y="109.0" font-size="14" font-weight="600" fill="#0b0b0b">7.98</text>
+<text x="315" y="149.0" font-size="14" font-family="Menlo, monospace" fill="#0b0b0b" text-anchor="end">rush_swordmaster</text>
+<line x1="579.2" y1="144.0" x2="630.2" y2="144.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="603.8" cy="144.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="640.2" y="149.0" font-size="14" font-weight="600" fill="#0b0b0b">29.5%</text>
+<line x1="995.6" y1="144.0" x2="1024.9" y2="144.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="1010.3" cy="144.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="1034.9" y="149.0" font-size="14" font-weight="600" fill="#0b0b0b">7.69</text>
+<text x="315" y="189.0" font-size="14" font-family="Menlo, monospace" fill="#0b0b0b" text-anchor="end">rush_both</text>
+<line x1="570.1" y1="184.0" x2="621.1" y2="184.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="594.7" cy="184.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="631.1" y="189.0" font-size="14" font-weight="600" fill="#0b0b0b">28.5%</text>
+<line x1="1018.0" y1="184.0" x2="1047.3" y2="184.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="1032.7" cy="184.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="1057.3" y="189.0" font-size="14" font-weight="600" fill="#0b0b0b">7.90</text>
+<text x="315" y="229.0" font-size="14" font-family="Menlo, monospace" fill="#0b0b0b" text-anchor="end">deckbuilder</text>
+<line x1="546.4" y1="224.0" x2="595.6" y2="224.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="570.1" cy="224.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="605.6" y="229.0" font-size="14" font-weight="600" fill="#0b0b0b">25.8%</text>
+<line x1="1015.9" y1="224.0" x2="1045.2" y2="224.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="1030.5" cy="224.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="1055.2" y="229.0" font-size="14" font-weight="600" fill="#0b0b0b">7.88</text>
+<text x="315" y="269.0" font-size="14" font-family="Menlo, monospace" fill="#0b0b0b" text-anchor="end">card_draw</text>
+<line x1="545.5" y1="264.0" x2="594.7" y2="264.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="569.2" cy="264.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="604.7" y="269.0" font-size="14" font-weight="600" fill="#0b0b0b">25.7%</text>
+<line x1="992.4" y1="264.0" x2="1021.7" y2="264.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="1007.1" cy="264.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="1031.7" y="269.0" font-size="14" font-weight="600" fill="#0b0b0b">7.66</text>
+<text x="315" y="309.0" font-size="14" font-family="Menlo, monospace" fill="#0b0b0b" text-anchor="end">rush_council</text>
+<line x1="472.6" y1="304.0" x2="515.4" y2="304.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="492.6" cy="304.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="462.6" y="309.0" font-size="14" font-weight="600" fill="#0b0b0b" text-anchor="end">17.3%</text>
+<line x1="946.6" y1="304.0" x2="975.8" y2="304.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="961.2" cy="304.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="936.6" y="309.0" font-size="14" font-weight="600" fill="#0b0b0b" text-anchor="end">7.23</text>
+<text x="315" y="349.0" font-size="14" font-family="Menlo, monospace" fill="#0b0b0b" text-anchor="end">fremen_faction</text>
+<line x1="420.6" y1="344.0" x2="456.2" y2="344.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="437.0" cy="344.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="466.2" y="349.0" font-size="14" font-weight="600" fill="#0b0b0b">11.2%</text>
+<line x1="858.0" y1="344.0" x2="887.3" y2="344.0" stroke="#2a78d6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="872.7" cy="344.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="897.3" y="349.0" font-size="14" font-weight="600" fill="#0b0b0b">6.40</text>
+</svg>

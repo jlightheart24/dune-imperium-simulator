@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dune: Imperium Strategy Agent</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0; }
+:root {
+  --ink: #141414; --muted: #3d3d3d; --rule: #c9c2b6; --panel: #f4efe6;
+  --accent: #8a3b00; --good: #1d5e2c; --bad: #9b1c1c;
+  --c-roll: #0b4f63; --c-base: #8a3b00; --c-level: #8c8c8c; --c-worse: #9b1c1c;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; color: var(--ink);
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.slide { width: 1280px; height: 720px; padding: 40px 56px 0; position: relative;
+  overflow: hidden; page-break-after: always; break-after: page; }
+.slide:last-child { page-break-after: auto; break-after: auto; }
+.kicker { font-size: 19px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 6px; }
+h1 { font-size: 40px; line-height: 1.12; margin: 0 0 22px; font-weight: 750; }
+h2 { font-size: 22px; margin: 0 0 8px; color: var(--accent); }
+p, li { font-size: 22px; line-height: 1.32; margin: 0 0 10px; }
+ul { margin: 0; padding-left: 24px; }
+li { margin-bottom: 9px; }
+b { font-weight: 700; }
+code { font-family: Menlo, Consolas, monospace; font-size: .9em; }
+.cols { display: grid; gap: 34px; }
+.panel { background: var(--panel); border-left: 6px solid var(--accent); padding: 16px 20px; }
+.panel + .panel { margin-top: 18px; }
+.panel p, .panel li { font-size: 21px; }
+footer { position: absolute; left: 56px; right: 56px; bottom: 16px; display: flex;
+  justify-content: space-between; font-size: 15px; color: var(--muted);
+  border-top: 1px solid var(--rule); padding-top: 8px; }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-size: 22px; font-weight: 700; color: var(--accent); padding-bottom: 6px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--rule); font-size: 20px; line-height: 1.25; }
+th { font-size: 18px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 2px solid var(--ink); }
+.met { color: var(--good); font-weight: 700; }
+.cases td:first-child { white-space: nowrap; }
+.notmet { color: var(--bad); font-weight: 700; }
+/* slide 2 flow */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 16px; }
+.step { position: relative; background: var(--panel); border-top: 6px solid var(--c-roll);
+  padding: 12px 16px 14px; margin-right: 26px; }
+.step:last-child { margin-right: 0; border-top-color: var(--accent); }
+.step:not(:last-child)::after { content: ""; position: absolute; right: -22px; top: 46%;
+  border: 12px solid transparent; border-left: 14px solid var(--ink); }
+.step h2 { font-size: 21px; color: var(--ink); margin-bottom: 4px; }
+.step p { font-size: 19px; line-height: 1.28; margin: 0; }
+pre { font-family: Menlo, Consolas, monospace; font-size: 15.5px; line-height: 1.35; margin: 0;
+  background: #1b1b1b; color: #f2f2f2; padding: 12px 14px; white-space: pre; }
+pre .hl { color: #ffd27a; font-weight: 700; }
+/* slide 3 chart */
+svg text { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+svg .lab { font-size: 19px; fill: var(--ink); }
+svg .val { font-size: 18px; fill: var(--ink); font-weight: 700; }
+svg .ax { font-size: 16px; fill: var(--muted); }
+svg .ci { stroke: var(--ink); stroke-width: 2.5; }
+svg .fair { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 5; }
+.key { display: flex; gap: 18px; font-size: 17px; margin: 2px 0 0 0; flex-wrap: wrap; }
+.key span::before { content: ""; display: inline-block; width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; background: var(--k); }
+.shows { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 8px; }
+.shows .panel { margin: 0; padding: 10px 16px; }
+.shows p { font-size: 19px; margin: 0; }
+.verdict { display: inline-block; background: var(--accent); color: #fff; font-size: 40px;
+  font-weight: 800; padding: 4px 22px; letter-spacing: .04em; margin-right: 14px; }
+</style>
+</head>
+<body>
+
+<!-- 1 ------------------------------------------------------------------>
+<section class="slide" aria-labelledby="s1">
+  <p class="kicker">1 · Problem and agent task</p>
+  <h1 id="s1">Which <i>Dune: Imperium</i> strategies actually win?</h1>
+  <div class="cols" style="grid-template-columns: 1.15fr 1fr;">
+    <div>
+      <ul>
+        <li><b>Problem.</b> A four-player game takes about two hours, so no group can play enough games to tell a good strategy from good luck.</li>
+        <li><b>Stakeholder.</b> Players, me first, who want evidence rather than anecdotes about which approach to play.</li>
+        <li><b>Intended use.</b> Run a strategy for 1,000 simulated games against a fixed opponent, read its win rate with a 95% interval, and replay any game to see why.</li>
+        <li><b>Target outcome.</b> A strategy whose 95% interval lies above the 25% fair share against three copies of the baseline agent, <code>balanced</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>Task environment</h2>
+        <ul>
+          <li>Simulated four-player game with known rules</li>
+          <li>Partially observable: hands, deck order and intrigue cards are hidden</li>
+          <li>Stochastic, multi-agent, competitive</li>
+          <li>About 23 turn decisions per player per game, 13 legal options each</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Boundary of authority</h2>
+        <p>The agent chooses only its own moves. The game engine lists the legal moves, applies the rules and keeps score. An illegal move is replaced by a reveal turn and logged. No network, files or personal data; a person decides what to do with the result.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Jonny Lightheart · Agent project presentation</span><span>1 / 5</span></footer>
+</section>
+
+<!-- 2 ------------------------------------------------------------------>
+<section class="slide" aria-labelledby="s2">
+  <p class="kicker">2 · Solution choice</p>
+  <h1 id="s2">A utility agent that looks one move ahead, and further on close calls</h1>
+  <div class="flow" role="list" aria-label="How the agent chooses a turn, in four steps">
+    <div class="step" role="listitem"><h2>1. Perceive</h2><p>The game from its own seat, plus the engine's list of legal moves</p></div>
+    <div class="step" role="listitem"><h2>2. Simulate</h2><p>Play each move on a copy of the game, with hidden cards reshuffled</p></div>
+    <div class="step" role="listitem"><h2>3. Score</h2><p>Weighted value: VP, resources up to what it can spend, influence, deck, likely conflict reward</p></div>
+    <div class="step" role="listitem"><h2>4. Close call?</h2><p>Play the top moves to the end of the round on 8 copies, opponents' hands re-dealt; take the best average</p></div>
+  </div>
+  <div class="cols" style="grid-template-columns: 1fr 1.05fr; gap: 30px;">
+    <div>
+      <ul>
+        <li><b>A strategy is a set of weights.</b> <code>rush_swordmaster</code> saves solari to take a third agent first and never buys the council seat. 21 strategies were tested.</li>
+        <li><b>Why it fits.</b> The evaluation needs thousands of games: one decision takes 13 ms, so a 1,000-game run takes minutes. Simulating each move handles every card effect without hand-written rules.</li>
+        <li><b>Built:</b> game engine with 8 leaders, the agent, benchmark and case commands, a replay viewer, 39 tests.</li>
+      </ul>
+    </div>
+    <figure style="margin:0" aria-labelledby="tr-cap">
+      <pre aria-label="Trace excerpt: the two best turns score 46.69 each; rollouts give Wealth 48.25 and Secrets 52.91, so the agent plays Diplomacy to Secrets and gains a victory point">options : 21 legal, decided in 1063 ms
+          rollouts (8 each):
+            Diplomacy -&gt; Wealth   48.25
+            Diplomacy -&gt; Secrets  <span class="hl">52.91</span>
+          46.69  Diplomacy -&gt; Wealth
+     &gt;&gt;   46.69  Diplomacy -&gt; Secrets
+          40.73  Signet Ring -&gt; Hagga Basin
+action  : P1 plays Diplomacy -&gt; Secrets
+effect  : vp +1, bene_gesserit influence +1</pre>
+      <figcaption id="tr-cap" style="font-size:17px; color:var(--muted); margin-top:6px;">Trace excerpt, <code>balanced</code> with rollouts, seed 7: a tie the one-step score cannot break, settled by rollouts.</figcaption>
+    </figure>
+  </div>
+  <footer><span>Jonny Lightheart · Agent project presentation</span><span>2 / 5</span></footer>
+</section>
+
+<!-- 3 ------------------------------------------------------------------>
+<section class="slide" aria-labelledby="s3">
+  <p class="kicker">3 · Evaluation and measurement</p>
+  <h1 id="s3" style="margin-bottom:6px;">Three strategies beat the baseline; rollouts add 4 to 9 points</h1>
+  <p style="font-size:19px; color:var(--muted); margin-bottom:6px;">One strategy against three <code>balanced</code>, 1,000 games each, fixed seeds, seats shuffled, no leaders. “Better” only when the 95% interval (black line) excludes 25%.</p>
+  <div class="cols" style="grid-template-columns: 640px 1fr; gap: 26px;">
+    <div>
+      <svg viewBox="0 0 640 346" width="640" height="346" role="img" aria-labelledby="chart-t chart-d">
+<title id="chart-t">Win rate against three balanced agents, 1,000 games each</title>
+<desc id="chart-d">rush_both + rollouts 37.4% (95% interval 34.5 to 40.4); rush_swordmaster + rollouts 37.3% (95% interval 34.4 to 40.3); bene_gesserit + rollouts 35.0% (95% interval 32.1 to 38.0); balanced + rollouts 29.0% (95% interval 26.3 to 31.9); bene_gesserit_faction 30.0% (95% interval 27.2 to 32.9); rush_swordmaster 29.5% (95% interval 26.8 to 32.4); rush_both 28.5% (95% interval 25.8 to 31.4); deckbuilder 25.8% (95% interval 23.2 to 28.6); rush_council 17.3% (95% interval 15.1 to 19.8). The dashed line marks the 25% fair share.</desc>
+<text x="280" y="19" class="ax" text-anchor="middle">0%</text>
+<text x="347" y="19" class="ax" text-anchor="middle">10%</text>
+<text x="413" y="19" class="ax" text-anchor="middle">20%</text>
+<text x="480" y="19" class="ax" text-anchor="middle">30%</text>
+<text x="547" y="19" class="ax" text-anchor="middle">40%</text>
+<line x1="446.7" x2="446.7" y1="24" y2="320" class="fair"/>
+<text x="268" y="51" class="lab" text-anchor="end">rush_both + rollouts</text>
+<rect x="280" y="33" width="249.3" height="22" fill="var(--c-roll)"/>
+<line x1="510.0" x2="549.3" y1="44.0" y2="44.0" class="ci"/>
+<text x="557.3" y="51" class="val">37.4</text>
+<text x="268" y="83" class="lab" text-anchor="end">rush_swordmaster + rollouts</text>
+<rect x="280" y="65" width="248.7" height="22" fill="var(--c-roll)"/>
+<line x1="509.3" x2="548.7" y1="76.0" y2="76.0" class="ci"/>
+<text x="556.7" y="83" class="val">37.3</text>
+<text x="268" y="115" class="lab" text-anchor="end">bene_gesserit + rollouts</text>
+<rect x="280" y="97" width="233.3" height="22" fill="var(--c-roll)"/>
+<line x1="494.0" x2="533.3" y1="108.0" y2="108.0" class="ci"/>
+<text x="541.3" y="115" class="val">35.0</text>
+<text x="268" y="147" class="lab" text-anchor="end">balanced + rollouts</text>
+<rect x="280" y="129" width="193.3" height="22" fill="var(--c-roll)"/>
+<line x1="455.3" x2="492.7" y1="140.0" y2="140.0" class="ci"/>
+<text x="500.7" y="147" class="val">29.0</text>
+<text x="268" y="179" class="lab" text-anchor="end">bene_gesserit_faction</text>
+<rect x="280" y="161" width="200.0" height="22" fill="var(--c-base)"/>
+<line x1="461.3" x2="499.3" y1="172.0" y2="172.0" class="ci"/>
+<text x="507.3" y="179" class="val">30.0</text>
+<text x="268" y="211" class="lab" text-anchor="end">rush_swordmaster</text>
+<rect x="280" y="193" width="196.7" height="22" fill="var(--c-base)"/>
+<line x1="458.7" x2="496.0" y1="204.0" y2="204.0" class="ci"/>
+<text x="504.0" y="211" class="val">29.5</text>
+<text x="268" y="243" class="lab" text-anchor="end">rush_both</text>
+<rect x="280" y="225" width="190.0" height="22" fill="var(--c-base)"/>
+<line x1="452.0" x2="489.3" y1="236.0" y2="236.0" class="ci"/>
+<text x="497.3" y="243" class="val">28.5</text>
+<text x="268" y="275" class="lab" text-anchor="end">deckbuilder</text>
+<rect x="280" y="257" width="172.0" height="22" fill="var(--c-level)"/>
+<line x1="434.7" x2="470.7" y1="268.0" y2="268.0" class="ci"/>
+<text x="478.7" y="275" class="val">25.8</text>
+<text x="268" y="307" class="lab" text-anchor="end">rush_council</text>
+<rect x="280" y="289" width="115.3" height="22" fill="var(--c-worse)"/>
+<line x1="380.7" x2="412.0" y1="300.0" y2="300.0" class="ci"/>
+<text x="454.7" y="307" class="val">17.3</text>
+<text x="446.7" y="340" class="ax" text-anchor="middle">25% fair share</text>
+</svg>
+
+      <div class="key" aria-hidden="true">
+        <span style="--k: var(--c-roll)">with rollouts</span>
+        <span style="--k: var(--c-base)">better</span>
+        <span style="--k: var(--c-level)">no clear difference</span>
+        <span style="--k: var(--c-worse)">worse</span>
+      </div>
+    </div>
+    <div>
+      <table class="cases">
+        <caption>Retained cases (10, seed 7)</caption>
+        <thead><tr><th scope="col">Case</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>c1 vs 3 random</td><td>Won, 10 VP</td></tr>
+          <tr><td>c8 top-four table</td><td>Won, 10 VP</td></tr>
+          <tr><td>c10 <code>rush_council</code></td><td>Lost, 2nd of 4</td></tr>
+          <tr><td>c5 faulty agent</td><td>6 bad moves replaced, game finished</td></tr>
+          <tr><td>c6–c7 bad input</td><td>Refused, no game</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:19px; margin-top:10px;"><b>Cost:</b> 13 ms a decision, 343 ms with rollouts.<br><b>Failures:</b> every game finished; no built-in agent fell back.</p>
+    </div>
+  </div>
+  <div class="shows">
+    <div class="panel"><p><b>Shows:</b> three strategies reliably beat this baseline; rollouts help; every result repeats from its seed.</p></div>
+    <div class="panel" style="border-left-color: var(--bad);"><p><b>Does not show:</b> which of the top three is best, or anything about the real cards or human players.</p></div>
+  </div>
+  <footer><span>Jonny Lightheart · Agent project presentation</span><span>3 / 5</span></footer>
+</section>
+
+<!-- 4 ------------------------------------------------------------------>
+<section class="slide" aria-labelledby="s4">
+  <p class="kicker">4 · Deployment conditions and limitations</p>
+  <h1 id="s4">Valid inside this simulator, against these opponents</h1>
+  <div class="cols" style="grid-template-columns: 1fr 1.1fr 1.1fr; gap: 26px;">
+    <div class="panel" style="margin:0;">
+      <h2>Evaluated conditions</h2>
+      <ul>
+        <li>This engine, with simplified card effects</li>
+        <li>Four players (one two-player case)</li>
+        <li>Opponents are copies of my own agents</li>
+        <li>Main results without leaders</li>
+        <li>Rollouts at one setting, against opponents without them</li>
+        <li>Offline; Python only, no packages</li>
+      </ul>
+    </div>
+    <div class="panel" style="margin:0; border-left-color: var(--bad);">
+      <h2 style="color:var(--bad)">Limitations and risks</h2>
+      <ul>
+        <li>Card effects are approximations; only the 8 leaders were checked against the game</li>
+        <li>Leaders unbalanced: Baron wins 29.5% with identical play</li>
+        <li>The top three cannot be ranked</li>
+        <li><b>Opponent bias:</b> “better” means better than <code>balanced</code>, not better than people</li>
+      </ul>
+    </div>
+    <div class="panel" style="margin:0; border-left-color: var(--c-roll);">
+      <h2 style="color:var(--c-roll)">Authority and controls</h2>
+      <ul>
+        <li>The agent acts only in the simulator; its output is numbers a person reads</li>
+        <li><b>Review:</b> trust a result only at 1,000 games; 200 games gave 4 false leads</li>
+        <li><b>Monitoring:</b> each run saves its commit, settings and seeds; fallbacks are logged</li>
+        <li><b>Security:</b> custom strategies run Python code, so load only code you trust</li>
+        <li><b>Privacy:</b> no personal data or credentials</li>
+      </ul>
+    </div>
+  </div>
+  <footer><span>Jonny Lightheart · Agent project presentation</span><span>4 / 5</span></footer>
+</section>
+
+<!-- 5 ------------------------------------------------------------------>
+<section class="slide" aria-labelledby="s5">
+  <p class="kicker">5 · Final recommendation</p>
+  <h1 id="s5"><span class="verdict">DEPLOY</span>It reliably beats random play</h1>
+  <div class="cols" style="grid-template-columns: 1.25fr 1fr; gap: 30px;">
+    <table style="align-self: start;">
+      <caption>Deploy test: baseline agent vs 3 random players, 200 games</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><td>Bar set in the project definition</td><td>Win 95% of games</td></tr>
+        <tr><td>Win rate</td><td class="met">99.5%</td></tr>
+        <tr><td>95% interval</td><td class="met">97.2 to 99.9</td></tr>
+        <tr><td>Average VP</td><td>11.2 vs 2.7</td></tr>
+        <tr><td>Games ended by reaching 10 VP</td><td>98%</td></tr>
+      </tbody>
+    </table>
+    <div>
+      <div class="panel" style="padding:12px 18px;">
+        <h2>Use it for</h2>
+        <p style="font-size:20px; margin:0;">Comparing strategies inside this simulator, at 1,000 games or more. Not for advice on the real game.</p>
+      </div>
+      <div class="panel" style="padding:12px 18px; border-left-color: var(--bad);">
+        <h2 style="color:var(--bad)">Conditions</h2>
+        <p style="font-size:20px; margin:0;">Most card effects not yet checked against the physical cards; rankings not tested against rollout opponents; leader results provisional.</p>
+      </div>
+      <div class="panel" style="padding:12px 18px; border-left-color: var(--c-roll);">
+        <h2 style="color:var(--c-roll)">Client's next action</h2>
+        <p style="font-size:20px; margin:0;">Check the card effects and re-run the benchmark. Re-run the random test after any engine change.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Jonny Lightheart · Agent project presentation</span><span>5 / 5</span></footer>
+</section>
+
+</body>
+</html>

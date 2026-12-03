@@ -1,0 +1,49 @@
+{
+ "meta": {
+  "command": "python3 -m dune_sim batch -n 200 --no-leaders -p random random random random --save results/evaluation/random_vs_random",
+  "code_differs_from_commit": true,
+  "date": "2026-12-01T10:38:50",
+  "python": "3.9.6",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "git_commit": "c9f4d0168f3706aed2d6fe355b13e2231bc26a2d",
+  "seed": 1,
+  "games": 200,
+  "leaders": "none",
+  "water": "capped",
+  "players": [
+   "random",
+   "random",
+   "random",
+   "random"
+  ],
+  "fixed_seats": false,
+  "avg_rounds": 9.985
+ },
+ "strategies": [
+  {
+   "strategy": "random",
+   "seats": 800,
+   "wins": 200.0,
+   "win_pct": 25.0,
+   "ci_low": 22.123646640276423,
+   "ci_high": 28.115305909579163,
+   "avg_vp": 4.855,
+   "vp_sd": 2.160974841438852,
+   "vp_se": 0.07640199821774682,
+   "avg_rank": 2.5,
+   "alliances": 0.41,
+   "deck": 19.71875,
+   "end_solari": 11.36375,
+   "swordmaster_pct": 30.875,
+   "council_pct": 46.75,
+   "mentats": 0.9175
+  }
+ ],
+ "win_pct_by_seat": {
+  "P1": 25.5,
+  "P2": 26.5,
+  "P3": 21.5,
+  "P4": 26.5
+ },
+ "leaders": []
+}

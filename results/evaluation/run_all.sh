@@ -8,6 +8,9 @@ python3 -m dune_sim batch -n 1000 --no-leaders --water flat -p rush_both rush_sw
 python3 -m dune_sim batch -n 1000 --no-leaders -p rush_both rush_swordmaster bene_gesserit_faction deckbuilder --save results/evaluation/top4_revised
 python3 -m dune_sim benchmark -n 1000 --no-leaders --water flat --save results/evaluation/benchmark_baseline
 python3 -m dune_sim benchmark -n 1000 --no-leaders --save results/evaluation/benchmark_revised
+# the agent against random play, and four random players as the control (deploy criterion 1)
+python3 -m dune_sim batch -n 200 --no-leaders -p balanced random random random --save results/evaluation/balanced_vs_random
+python3 -m dune_sim batch -n 200 --no-leaders -p random random random random --save results/evaluation/random_vs_random
 python3 -m dune_sim batch -n 200 --detail --no-leaders --water flat -p balanced balanced balanced balanced --save results/evaluation/mirror_baseline
 python3 -m dune_sim batch -n 200 --detail --no-leaders -p balanced balanced balanced balanced --save results/evaluation/mirror_revised
 python3 -m dune_sim cases --file cases/evaluation.json --water flat --save results/evaluation/cases_baseline
